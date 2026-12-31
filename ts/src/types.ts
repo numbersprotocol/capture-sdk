@@ -263,3 +263,81 @@ export interface NftSearchResult {
   /** Order ID for the search transaction */
   orderId: string
 }
+
+/** Which registered file the reference matched. */
+export interface SealMatch {
+  /** Normalized input: `nid:<nid>` or `sha256:<hex>` */
+  input: string
+  /** Matched file, e.g. `original`, `signed` or `legacy_child` */
+  role: string
+}
+
+/** The sealed file. */
+export interface SealAsset {
+  nid: string
+  sha256: string
+  mime: string
+  /** Link to the exact sealed file; null when it is withheld (see `redactedFields`) */
+  url: string | null
+  public: boolean
+}
+
+/** The signed asset tree. */
+export interface SealAssetTree {
+  cid: string
+  sha256: string
+  /** Asset tree exactly as signed. Kept as text because re-serializing it would change its hash. */
+  json: string
+  signature: string
+}
+
+/** C2PA information of the sealed file. */
+export interface SealC2pa {
+  /**
+   * Whether the file contains C2PA data. Null means the service has not checked the file yet,
+   * as for a regular upload. It does not mean "no C2PA", so do not treat it as false.
+   */
+  present: boolean | null
+  certSha256: string | null
+}
+
+/** State of the signature supplied by the uploader. */
+export interface SealSourceSignature {
+  status: string
+}
+
+/** One on-chain record. Fields are null until, or unless, the service knows them. */
+export interface SealCommit {
+  chainId: number | null
+  contract: string | null
+  tx: string | null
+  /** Block number. This is not a timestamp. */
+  block: number | null
+  /** Address that sent the transaction. This is not the author of the asset. */
+  recorder: string | null
+  /** e.g. `pending`, `confirmed`, `failed`, `withdrawn` or `unchecked` */
+  status: string
+}
+
+/**
+ * Seal evidence as reported by the service.
+ *
+ * This is evidence to be checked, not a verification result: the SDK does not
+ * read the blockchain or validate any signature.
+ */
+export interface SealEvidence {
+  /** e.g. `pending`, `sealed`, `failed`, `withdrawn` or `legacy` */
+  status: string
+  match: SealMatch
+  asset: SealAsset
+  /** Null when no signed asset tree exists (not signed yet, or a legacy asset) */
+  assetTree: SealAssetTree | null
+  c2pa: SealC2pa
+  sourceSignature: SealSourceSignature
+  /** One entry per chain or legacy record; may be empty */
+  commits: SealCommit[]
+  /** True when the asset only has records from the previous system */
+  legacy: boolean
+  /** Names of fields the service withheld from the current user */
+  redactedFields: string[]
+}

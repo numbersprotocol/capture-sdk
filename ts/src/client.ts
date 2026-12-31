@@ -13,12 +13,15 @@ import {
   type SimilarMatch,
   type NftSearchResult,
   type NftRecord,
+  type SealEvidence,
 } from './types.js'
 import {
   ValidationError,
   createApiError,
   CaptureError,
+  NetworkError,
 } from './errors.js'
+import { checkSealRef, toSealEvidence } from './seal.js'
 import { sha256, createIntegrityProof, signIntegrityProof } from './crypto.js'
 
 const DEFAULT_BASE_URL = 'https://api.numbersprotocol.io/api/v3'
@@ -342,6 +345,50 @@ export class Capture {
     )
 
     return toAsset(response)
+  }
+
+  /**
+   * Retrieves the seal evidence of a file by Nid or SHA-256.
+   *
+   * The result is evidence reported by the service. `status` is not a
+   * verification result: the SDK does not read the blockchain.
+   *
+   * @param ref - Nid or SHA-256 (64 hex characters) of the file
+   * @returns Seal evidence
+   * @throws NotFoundError when the file is not registered or not accessible
+   * @throws NetworkError when the service fails or its response is unusable
+   *
+   * @example
+   * ```typescript
+   * const seal = await capture.getSeal('bafybei...')
+   * console.log('Status:', seal.status)
+   * for (const commit of seal.commits) {
+   *   console.log(commit.chainId, commit.tx, commit.status)
+   * }
+   * ```
+   */
+  async getSeal(ref: string): Promise<SealEvidence> {
+    const name = checkSealRef(ref)
+
+    let response: unknown
+    try {
+      response = await this.request<unknown>(
+        'GET',
+        `${this.baseUrl}/seals/${name}/`,
+        undefined,
+        name
+      )
+    } catch (error) {
+      if (error instanceof CaptureError) throw error
+      const failure =
+        error instanceof SyntaxError
+          ? new NetworkError('Invalid seal response: not JSON')
+          : new NetworkError('Network error: seal request failed', 0)
+      failure.cause = error
+      throw failure
+    }
+
+    return toSealEvidence(response)
   }
 
   /**

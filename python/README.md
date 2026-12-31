@@ -120,6 +120,25 @@ Update asset metadata.
 
 Retrieve a single asset by NID.
 
+### `capture.get_seal(ref)`
+
+Get the seal evidence of a file.
+
+```python
+seal = capture.get_seal(asset.nid)
+print(seal.status, seal.asset.sha256)
+for commit in seal.commits:
+    print(commit.chain_id, commit.tx, commit.status)
+```
+
+`ref` is a Nid or a SHA-256 (64 hex characters). The configured API must provide `/seals/{ref}/`.
+
+- `status` and `commits` are what the service reports. The SDK does not read the blockchain, so do not present them as a verification result.
+- Fields can be `None`, for example `asset_tree` before signing or `tx` before sending. `redacted_fields` lists what was withheld from you.
+- `c2pa.present` is `None` when the service has not checked the file for C2PA data yet, as for a regular upload. This does not mean the file has no C2PA data, so compare with `is False` instead of using `not seal.c2pa.present`.
+- A `404` means the file is not registered or not visible to your token. Service failures and unusable responses raise `NetworkError`; they never return empty evidence.
+- This does not replace `get_history`. A commit here has no author, action or time: `block` is a block number, and `recorder` is the address that sent the transaction.
+
 ### `capture.get_history(nid)`
 
 Get commit history of an asset.
