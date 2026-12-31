@@ -162,12 +162,15 @@ describe('getSeal', () => {
     walk(body, [])
     expect(paths.length).toBeGreaterThan(35)
     for (const path of paths) {
-      for (const change of ['missing', 'wrong type']) {
+      for (const change of ['missing', 'object', 'boolean']) {
         const copy = structuredClone(body)
         const parent = path.slice(0, -1).reduce<any>((value, key) => value[key], copy)
         const key = path.at(-1)!
-        if (change === 'wrong type') parent[key] = { unexpected: true }
-        else if (Array.isArray(parent)) continue
+        if (change === 'object') parent[key] = { unexpected: true }
+        else if (change === 'boolean') {
+          if (typeof parent[key] === 'boolean') continue
+          parent[key] = true
+        } else if (Array.isArray(parent)) continue
         else delete parent[key]
         reply = (_, response) => send(response, 200, copy)
         expect(await failure(), `${path.join('.')} ${change}`).toBeInstanceOf(NetworkError)

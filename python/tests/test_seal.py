@@ -176,12 +176,16 @@ def test_any_missing_or_mistyped_field_is_an_error(service, client) -> None:
     paths = list(_paths(body))
     assert len(paths) > 35
     for path in paths:
-        for change in ("missing", "wrong type"):
+        for change in ("missing", "object", "boolean"):
             changed = parent = copy.deepcopy(body)
             for key in path[:-1]:
                 parent = parent[key]
-            if change == "wrong type":
+            if change == "object":
                 parent[path[-1]] = {"unexpected": True}
+            elif change == "boolean":
+                if isinstance(parent[path[-1]], bool):
+                    continue
+                parent[path[-1]] = True
             elif isinstance(parent, list):
                 continue
             else:
