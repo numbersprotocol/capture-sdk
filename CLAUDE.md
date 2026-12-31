@@ -53,6 +53,7 @@ Both SDKs expose the same API with language-appropriate naming:
 - `register(file, options)` - Register digital asset
 - `update(nid, options)` - Update asset metadata
 - `get(nid)` - Get asset details
+- `getSeal(ref)` / `get_seal(ref)` - Get seal evidence by Nid or SHA-256
 - `getHistory(nid)` / `get_history(nid)` - Get commit history
 - `getAssetTree(nid)` / `get_asset_tree(nid)` - Get provenance tree
 

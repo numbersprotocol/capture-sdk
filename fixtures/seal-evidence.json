@@ -1,0 +1,405 @@
+{
+  "description": "Synthetic seal evidence shared by the TypeScript and Python tests. `body` follows seal_body in seal-backend 3e3b5aa3. No real assets, hashes or signatures.",
+  "not_found": {
+    "error": {
+      "type": "resource_not_found",
+      "message": "Resource not found or not accessible by the current user."
+    },
+    "status_code": 404,
+    "status": "not_found"
+  },
+  "unavailable": {
+    "error": {
+      "type": "service_unavailable",
+      "message": "The service is temporarily unavailable. Please try again."
+    },
+    "status_code": 503
+  },
+  "cases": [
+    {
+      "name": "sealed on several chains, found by Nid",
+      "ref": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+      "owner_only": false,
+      "body": {
+        "status": "sealed",
+        "match": {
+          "input": "nid:bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "role": "original"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/sealed.jpg?sig=synthetic",
+          "public": true
+        },
+        "asset_tree": {
+          "cid": "bafkreicvkwkulauoaddgor2pwdz24uxnsew6mps756nxp5nybwiuailizm",
+          "sha256": "45cca93a6703cd7595f54ec045140eb3c9a044a447ede2a6c9338ff18d62a6a7",
+          "json": "{\n  \"assetCid\": \"bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4\",\n  \"assetSha256\": \"abababababababababababababababababababababababababababababababab\",\n  \"encodingFormat\": \"image/jpeg\",\n  \"assetTimestampCreated\": 1766800000,\n  \"assetCreator\": \"測試者\"\n}",
+          "signature": "0x1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c"
+        },
+        "c2pa": {
+          "present": true,
+          "cert_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        },
+        "source_signature": {
+          "status": "valid"
+        },
+        "commits": [
+          {
+            "chain_id": 10507,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "block": 1631343,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "confirmed"
+          },
+          {
+            "chain_id": 1,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+            "block": null,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "pending"
+          },
+          {
+            "chain_id": 8453,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xa3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+            "block": 40123456,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "confirmed"
+          }
+        ],
+        "legacy": false,
+        "redacted_fields": []
+      }
+    },
+    {
+      "name": "signed copy found by SHA-256, with withheld fields",
+      "ref": "abababababababababababababababababababababababababababababababab",
+      "owner_only": false,
+      "body": {
+        "status": "sealed",
+        "match": {
+          "input": "sha256:abababababababababababababababababababababababababababababababab",
+          "role": "signed"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "video/mp4",
+          "url": null,
+          "public": true
+        },
+        "asset_tree": {
+          "cid": "bafkreicvkwkulauoaddgor2pwdz24uxnsew6mps756nxp5nybwiuailizm",
+          "sha256": "45cca93a6703cd7595f54ec045140eb3c9a044a447ede2a6c9338ff18d62a6a7",
+          "json": "{\n  \"assetCid\": \"bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4\",\n  \"assetSha256\": \"abababababababababababababababababababababababababababababababab\",\n  \"encodingFormat\": \"image/jpeg\",\n  \"assetTimestampCreated\": 1766800000,\n  \"assetCreator\": \"測試者\"\n}",
+          "signature": "0x1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c"
+        },
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "redacted"
+        },
+        "commits": [
+          {
+            "chain_id": 10507,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "block": 0,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "confirmed"
+          }
+        ],
+        "legacy": false,
+        "redacted_fields": [
+          "asset.url",
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "upper-case SHA-256",
+      "ref": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+      "owner_only": false,
+      "body": {
+        "status": "pending",
+        "match": {
+          "input": "sha256:abababababababababababababababababababababababababababababababab",
+          "role": "original"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/sealed.jpg?sig=synthetic",
+          "public": true
+        },
+        "asset_tree": null,
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "absent"
+        },
+        "commits": [],
+        "legacy": false,
+        "redacted_fields": []
+      }
+    },
+    {
+      "name": "pending before signing and sending",
+      "ref": "bafkrei-pending",
+      "owner_only": false,
+      "body": {
+        "status": "pending",
+        "match": {
+          "input": "nid:bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "role": "original"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/sealed.jpg?sig=synthetic",
+          "public": true
+        },
+        "asset_tree": null,
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "absent"
+        },
+        "commits": [
+          {
+            "chain_id": 10507,
+            "contract": null,
+            "tx": null,
+            "block": null,
+            "recorder": null,
+            "status": "pending"
+          }
+        ],
+        "legacy": false,
+        "redacted_fields": []
+      }
+    },
+    {
+      "name": "failed",
+      "ref": "bafkrei-failed",
+      "owner_only": false,
+      "body": {
+        "status": "failed",
+        "match": {
+          "input": "nid:bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "role": "original"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/sealed.jpg?sig=synthetic",
+          "public": true
+        },
+        "asset_tree": {
+          "cid": "bafkreicvkwkulauoaddgor2pwdz24uxnsew6mps756nxp5nybwiuailizm",
+          "sha256": "45cca93a6703cd7595f54ec045140eb3c9a044a447ede2a6c9338ff18d62a6a7",
+          "json": "{\n  \"assetCid\": \"bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4\",\n  \"assetSha256\": \"abababababababababababababababababababababababababababababababab\",\n  \"encodingFormat\": \"image/jpeg\",\n  \"assetTimestampCreated\": 1766800000,\n  \"assetCreator\": \"測試者\"\n}",
+          "signature": "0x1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c"
+        },
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "absent"
+        },
+        "commits": [
+          {
+            "chain_id": 10507,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+            "block": null,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "failed"
+          },
+          {
+            "chain_id": 8453,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": null,
+            "block": null,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "withdrawn"
+          }
+        ],
+        "legacy": false,
+        "redacted_fields": []
+      }
+    },
+    {
+      "name": "legacy records",
+      "ref": "bafkrei-legacy",
+      "owner_only": false,
+      "body": {
+        "status": "legacy",
+        "match": {
+          "input": "nid:bafkrei-legacy",
+          "role": "legacy_child"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/sealed.jpg?sig=synthetic",
+          "public": true
+        },
+        "asset_tree": null,
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "absent"
+        },
+        "commits": [
+          {
+            "chain_id": 10507,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xc1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+            "block": 900000,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "confirmed"
+          },
+          {
+            "chain_id": null,
+            "contract": null,
+            "tx": "legacy-search-id",
+            "block": null,
+            "recorder": null,
+            "status": "unchecked"
+          }
+        ],
+        "legacy": true,
+        "redacted_fields": []
+      }
+    },
+    {
+      "name": "legacy without any commit",
+      "ref": "bafkrei-legacy-empty",
+      "owner_only": false,
+      "body": {
+        "status": "legacy",
+        "match": {
+          "input": "nid:bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "role": "original"
+        },
+        "asset": {
+          "nid": "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/sealed.jpg?sig=synthetic",
+          "public": true
+        },
+        "asset_tree": null,
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "absent"
+        },
+        "commits": [],
+        "legacy": true,
+        "redacted_fields": []
+      }
+    },
+    {
+      "name": "private asset",
+      "ref": "bafkrei-private",
+      "owner_only": true,
+      "body": {
+        "status": "sealed",
+        "match": {
+          "input": "nid:bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+          "role": "original"
+        },
+        "asset": {
+          "nid": "bafkrei-private",
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "mime": "image/jpeg",
+          "url": "https://files.example/private.jpg?sig=synthetic",
+          "public": false
+        },
+        "asset_tree": {
+          "cid": "bafkreicvkwkulauoaddgor2pwdz24uxnsew6mps756nxp5nybwiuailizm",
+          "sha256": "45cca93a6703cd7595f54ec045140eb3c9a044a447ede2a6c9338ff18d62a6a7",
+          "json": "{\n  \"assetCid\": \"bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4\",\n  \"assetSha256\": \"abababababababababababababababababababababababababababababababab\",\n  \"encodingFormat\": \"image/jpeg\",\n  \"assetTimestampCreated\": 1766800000,\n  \"assetCreator\": \"測試者\"\n}",
+          "signature": "0x1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c"
+        },
+        "c2pa": {
+          "present": false,
+          "cert_sha256": null
+        },
+        "source_signature": {
+          "status": "absent"
+        },
+        "commits": [
+          {
+            "chain_id": 10507,
+            "contract": "0x1111111111111111111111111111111111111111",
+            "tx": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+            "block": 1631344,
+            "recorder": "0x2222222222222222222222222222222222222222",
+            "status": "confirmed"
+          }
+        ],
+        "legacy": false,
+        "redacted_fields": []
+      }
+    }
+  ],
+  "valid_refs": [
+    "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+    "abababababababababababababababababababababababababababababababab",
+    "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+    "QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWWcPkG",
+    "a_b-C9",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  "invalid_refs": [
+    "",
+    " ",
+    ".",
+    "..",
+    "../assets",
+    "a/b",
+    "a\\b",
+    "a?b=c",
+    "a#b",
+    "%2e%2e",
+    "a%2Fb",
+    "a b",
+    " bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4",
+    "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4\n",
+    "bafkreiekgmp53zydf4z2ohq3fysx3aawny2i4ah4wf4rj5el3nl2drrqa4/",
+    "a:b",
+    "sha256:abababababababababababababababababababababababababababababababab",
+    "https://evil.example/x",
+    "//evil.example",
+    "@evil.example",
+    "資產",
+    "é",
+    "a\u0000",
+    "ababababababababababababababababababababababababababababababab",
+    "ababababababababababababababababababababababababababababababababa",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ]
+}

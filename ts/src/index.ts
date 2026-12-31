@@ -16,6 +16,13 @@ export type {
   SimilarMatch,
   NftSearchResult,
   NftRecord,
+  SealEvidence,
+  SealMatch,
+  SealAsset,
+  SealAssetTree,
+  SealC2pa,
+  SealSourceSignature,
+  SealCommit,
 } from './types.js'
 
 // Errors

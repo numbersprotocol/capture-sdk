@@ -293,3 +293,108 @@ class NftSearchResult:
 
     order_id: str
     """Order ID for the search transaction."""
+
+
+# Seal evidence types
+
+
+@dataclass
+class SealMatch:
+    """Which registered file the reference matched."""
+
+    input: str
+    """Normalized input: ``nid:<nid>`` or ``sha256:<hex>``."""
+
+    role: str
+    """Matched file, e.g. ``original``, ``signed`` or ``legacy_child``."""
+
+
+@dataclass
+class SealAsset:
+    """The sealed file."""
+
+    nid: str
+    sha256: str
+    mime: str
+
+    url: str | None
+    """Link to the exact sealed file; None when it is withheld (see ``redacted_fields``)."""
+
+    public: bool
+
+
+@dataclass
+class SealAssetTree:
+    """The signed asset tree."""
+
+    cid: str
+    sha256: str
+
+    json: str
+    """Asset tree exactly as signed. Kept as text because re-serializing it would change its hash."""
+
+    signature: str
+
+
+@dataclass
+class SealC2pa:
+    """C2PA information of the sealed file."""
+
+    present: bool
+    cert_sha256: str | None
+
+
+@dataclass
+class SealSourceSignature:
+    """State of the signature supplied by the uploader."""
+
+    status: str
+
+
+@dataclass
+class SealCommit:
+    """One on-chain record. Fields are None until, or unless, the service knows them."""
+
+    chain_id: int | None
+    contract: str | None
+    tx: str | None
+
+    block: int | None
+    """Block number. This is not a timestamp."""
+
+    recorder: str | None
+    """Address that sent the transaction. This is not the author of the asset."""
+
+    status: str
+    """e.g. ``pending``, ``confirmed``, ``failed``, ``withdrawn`` or ``unchecked``."""
+
+
+@dataclass
+class SealEvidence:
+    """
+    Seal evidence as reported by the service.
+
+    This is evidence to be checked, not a verification result: the SDK does not
+    read the blockchain or validate any signature.
+    """
+
+    status: str
+    """e.g. ``pending``, ``sealed``, ``failed``, ``withdrawn`` or ``legacy``."""
+
+    match: SealMatch
+    asset: SealAsset
+
+    asset_tree: SealAssetTree | None
+    """None when no signed asset tree exists (not signed yet, or a legacy asset)."""
+
+    c2pa: SealC2pa
+    source_signature: SealSourceSignature
+
+    commits: list[SealCommit]
+    """One entry per chain or legacy record; may be empty."""
+
+    legacy: bool
+    """True when the asset only has records from the previous system."""
+
+    redacted_fields: list[str]
+    """Names of fields the service withheld from the current user."""

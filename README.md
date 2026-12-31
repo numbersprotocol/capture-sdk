@@ -53,6 +53,7 @@ tree = capture.get_asset_tree(asset.nid)
 | Register asset | `register(file, options?)` | `register(file, **options)` |
 | Update metadata | `update(nid, options)` | `update(nid, **options)` |
 | Get asset | `get(nid)` | `get(nid)` |
+| Get seal evidence | `getSeal(ref)` | `get_seal(ref)` |
 | Get history | `getHistory(nid)` | `get_history(nid)` |
 | Get provenance | `getAssetTree(nid)` | `get_asset_tree(nid)` |
 

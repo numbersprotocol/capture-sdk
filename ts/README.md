@@ -102,6 +102,25 @@ const asset = await capture.register('./photo.jpg', {
 
 Retrieve a single asset by NID.
 
+### `capture.getSeal(ref)`
+
+Get the seal evidence of a file.
+
+```typescript
+const seal = await capture.getSeal(asset.nid)
+console.log(seal.status, seal.asset.sha256)
+for (const commit of seal.commits) {
+  console.log(commit.chainId, commit.tx, commit.status)
+}
+```
+
+`ref` is a Nid or a SHA-256 (64 hex characters). The configured API must provide `/seals/{ref}/`.
+
+- `status` and `commits` are what the service reports. The SDK does not read the blockchain, so do not present them as a verification result.
+- Fields can be `null`, for example `assetTree` before signing or `tx` before sending. `redactedFields` lists what was withheld from you.
+- A `404` means the file is not registered or not visible to your token. Service failures and unusable responses raise `NetworkError`; they never return empty evidence.
+- This does not replace `getHistory`. A commit here has no author, action or time: `block` is a block number, and `recorder` is the address that sent the transaction.
+
 ### `capture.getHistory(nid)`
 
 Get commit history of an asset.

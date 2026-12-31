@@ -13,7 +13,8 @@ from urllib.parse import urlencode
 import httpx
 
 from .crypto import create_integrity_proof, sha256, sign_integrity_proof
-from .errors import CaptureError, ValidationError, create_api_error
+from .errors import CaptureError, NetworkError, ValidationError, create_api_error
+from .seal import check_seal_ref, to_seal_evidence
 from .types import (
     Asset,
     AssetSearchOptions,
@@ -26,6 +27,7 @@ from .types import (
     NftRecord,
     NftSearchResult,
     RegisterOptions,
+    SealEvidence,
     SimilarMatch,
     UpdateOptions,
 )
@@ -420,6 +422,38 @@ class Capture:
         )
 
         return _to_asset(response)
+
+    def get_seal(self, ref: str) -> SealEvidence:
+        """
+        Retrieves the seal evidence of a file by Nid or SHA-256.
+
+        The result is evidence reported by the service. ``status`` is not a
+        verification result: the SDK does not read the blockchain.
+
+        Args:
+            ref: Nid or SHA-256 (64 hex characters) of the file.
+
+        Returns:
+            Seal evidence.
+
+        Raises:
+            NotFoundError: The file is not registered or not accessible.
+            NetworkError: The service failed or its response is unusable.
+
+        Example:
+            >>> seal = capture.get_seal("bafybei...")
+            >>> print(f"Status: {seal.status}")
+            >>> for commit in seal.commits:
+            ...     print(commit.chain_id, commit.tx, commit.status)
+        """
+        name = check_seal_ref(ref)
+
+        try:
+            response = self._request("GET", f"{self._base_url}/seals/{name}/", nid=name)
+        except ValueError as e:
+            raise NetworkError("Invalid seal response: not JSON") from e
+
+        return to_seal_evidence(response)
 
     def get_history(self, nid: str) -> list[Commit]:
         """
