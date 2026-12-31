@@ -128,7 +128,7 @@ def to_seal_evidence(response: object) -> SealEvidence:
             signature=_field(tree, "asset_tree.", "signature", _str),
         ),
         c2pa=SealC2pa(
-            present=_field(c2pa, "c2pa.", "present", _bool),
+            present=_field(c2pa, "c2pa.", "present", _nullable(_bool)),
             cert_sha256=_field(c2pa, "c2pa.", "cert_sha256", _nullable(_str)),
         ),
         source_signature=SealSourceSignature(

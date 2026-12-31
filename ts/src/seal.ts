@@ -105,7 +105,7 @@ export function toSealEvidence(response: unknown): SealEvidence {
       signature: string(tree.signature, 'asset_tree.signature'),
     },
     c2pa: {
-      present: boolean(c2pa.present, 'c2pa.present'),
+      present: nullable(boolean, c2pa.present, 'c2pa.present'),
       certSha256: nullable(string, c2pa.cert_sha256, 'c2pa.cert_sha256'),
     },
     sourceSignature: { status: string(source.status, 'source_signature.status') },

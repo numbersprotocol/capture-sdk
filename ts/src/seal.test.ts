@@ -178,6 +178,26 @@ describe('getSeal', () => {
     }
   })
 
+  it.each([true, false, null])('keeps c2pa.present as reported: %j', async (present) => {
+    const [{ body }] = fixtures.cases
+    reply = (_, response) =>
+      send(response, 200, { ...body, c2pa: { present, cert_sha256: null } })
+    const seal = await client().getSeal('bafkrei-x')
+    expect(seal.c2pa).toStrictEqual({ present, certSha256: null })
+  })
+
+  it.each([{}, { present: 'false' }, { present: '' }, { present: 0 }, { present: [] }])(
+    'rejects a missing or mistyped c2pa.present: %j',
+    async (c2pa) => {
+      const [{ body }] = fixtures.cases
+      reply = (_, response) =>
+        send(response, 200, { ...body, c2pa: { cert_sha256: null, ...c2pa } })
+      const error = await failure()
+      expect(error).toBeInstanceOf(NetworkError)
+      expect(error).toMatchObject({ message: 'Invalid seal response: c2pa.present' })
+    }
+  )
+
   it('reports a dropped connection as a network error', async () => {
     reply = (request) => request.socket.destroy()
     const error = (await failure()) as NetworkError

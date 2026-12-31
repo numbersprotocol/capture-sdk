@@ -340,7 +340,12 @@ class SealAssetTree:
 class SealC2pa:
     """C2PA information of the sealed file."""
 
-    present: bool
+    present: bool | None
+    """
+    Whether the file contains C2PA data. None means the service has not checked the file yet,
+    as for a regular upload. It does not mean "no C2PA", so do not treat it as False.
+    """
+
     cert_sha256: str | None
 
 

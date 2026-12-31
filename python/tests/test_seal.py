@@ -18,6 +18,7 @@ from numbersprotocol_capture import (
     NetworkError,
     NotFoundError,
     PermissionError,
+    SealC2pa,
     SealEvidence,
     ValidationError,
 )
@@ -194,6 +195,22 @@ def test_any_missing_or_mistyped_field_is_an_error(service, client) -> None:
             with pytest.raises(NetworkError):
                 capture.get_seal("bafkrei-x")
                 pytest.fail(f"accepted {path} {change}")
+
+
+@pytest.mark.parametrize("present", [True, False, None])
+def test_c2pa_present_is_kept_as_reported(service, client, present) -> None:
+    c2pa = {"present": present, "cert_sha256": None}
+    service.reply = (200, {**CASES[0]["body"], "c2pa": c2pa})
+    assert client().get_seal("bafkrei-x").c2pa == SealC2pa(present=present, cert_sha256=None)
+
+
+@pytest.mark.parametrize(
+    "c2pa", [{}, {"present": "false"}, {"present": ""}, {"present": 0}, {"present": []}]
+)
+def test_a_missing_or_mistyped_c2pa_present_is_an_error(service, client, c2pa) -> None:
+    service.reply = (200, {**CASES[0]["body"], "c2pa": {"cert_sha256": None, **c2pa}})
+    with pytest.raises(NetworkError, match=r"^Invalid seal response: c2pa\.present$"):
+        client().get_seal("bafkrei-x")
 
 
 def test_a_timeout_is_a_network_error(service, client) -> None:

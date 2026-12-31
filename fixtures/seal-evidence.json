@@ -142,7 +142,7 @@
         },
         "asset_tree": null,
         "c2pa": {
-          "present": false,
+          "present": null,
           "cert_sha256": null
         },
         "source_signature": {
@@ -172,7 +172,7 @@
         },
         "asset_tree": null,
         "c2pa": {
-          "present": false,
+          "present": null,
           "cert_sha256": null
         },
         "source_signature": {
@@ -216,7 +216,7 @@
           "signature": "0x1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c"
         },
         "c2pa": {
-          "present": false,
+          "present": null,
           "cert_sha256": null
         },
         "source_signature": {
@@ -263,7 +263,7 @@
         },
         "asset_tree": null,
         "c2pa": {
-          "present": false,
+          "present": null,
           "cert_sha256": null
         },
         "source_signature": {
@@ -345,7 +345,7 @@
           "signature": "0x1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c"
         },
         "c2pa": {
-          "present": false,
+          "present": null,
           "cert_sha256": null
         },
         "source_signature": {
